@@ -1,0 +1,7 @@
+{
+  "appId": "com.aljuman.sidelab",
+  "appName": "Al-Juman Side Lab",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": { "androidScheme": "https" }
+}

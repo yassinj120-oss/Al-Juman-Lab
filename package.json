@@ -1,0 +1,30 @@
+{
+  "name": "al-juman-side-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Al-Juman Side Lab - Android and Windows application",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start:desktop": "electron .",
+    "build:windows": "electron-builder --win nsis --x64",
+    "cap:sync": "cap sync",
+    "build:android": "cap sync android && cd android && gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.aljuman.sidelab",
+    "productName": "Al-Juman Side Lab",
+    "directories": { "output": "dist" },
+    "files": ["www/**/*", "electron/**/*", "package.json"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "artifactName": "Al-Juman-Side-Lab-Setup-${version}.${ext}" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true }
+  }
+}
