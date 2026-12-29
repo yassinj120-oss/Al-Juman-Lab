@@ -1,0 +1,6 @@
+{
+  "appId": "iq.aljuman.sidelab",
+  "appName": "Al-Juman Side Lab",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
