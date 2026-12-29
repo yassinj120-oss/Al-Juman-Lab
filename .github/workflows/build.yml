@@ -12,6 +12,9 @@ permissions:
 
 jobs:
 
+  # ==============================
+  # BUILD ANDROID APK
+  # ==============================
   build-android:
     name: Build Android APK
     runs-on: ubuntu-latest
@@ -36,10 +39,10 @@ jobs:
 
       - name: Verify web assets
         run: |
-          test -f www/index.html || {
+          if [ ! -f www/index.html ]; then
             echo "ERROR: www/index.html not found"
             exit 1
-          }
+          fi
 
       - name: Sync Android
         run: npx cap sync android
@@ -55,7 +58,11 @@ jobs:
         with:
           name: AL-Juman-Android-APK
           path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
 
+  # ==============================
+  # BUILD WINDOWS EXE
+  # ==============================
   build-windows:
     name: Build Windows EXE
     runs-on: windows-latest
@@ -76,11 +83,32 @@ jobs:
         shell: pwsh
         run: |
           if (!(Test-Path "www/index.html")) {
-            throw "www/index.html not found"
+            throw "ERROR: www/index.html not found"
           }
 
+      - name: Verify Electron Builder
+        run: npx electron-builder --version
+
       - name: Build Windows installer
-        run: npm run dist:win
+        shell: pwsh
+        run: |
+          npx electron-builder --win nsis --x64 --publish never
+
+      - name: Verify EXE
+        shell: pwsh
+        run: |
+          if (!(Test-Path "release")) {
+            throw "Release directory not found"
+          }
+
+          $exe = Get-ChildItem "release" -Filter "*.exe" -Recurse
+
+          if (!$exe) {
+            throw "Windows EXE was not generated"
+          }
+
+          Write-Host "Windows installer generated successfully:"
+          $exe | ForEach-Object { Write-Host $_.FullName }
 
       - name: Upload Windows EXE
         uses: actions/upload-artifact@v4
