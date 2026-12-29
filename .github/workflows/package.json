@@ -2,42 +2,32 @@
 {
   "name": "al-juman-side-lab",
   "version": "1.0.0",
-  "private": true,
-  "author": "Al-Juman Side Lab",
-  "description": "Al-Juman Side Lab - Android and Windows Application",
-  "main": "electron/main.cjs",
+  "description": "AL-Juman Virtual Medical Laboratory",
+  "author": "Yassin Abdulkarim Dawah",
+  "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist:win": "electron-builder --win nsis --x64",
-    "cap:add:android": "cap add android",
-    "cap:sync": "cap sync android",
-    "cap:open:android": "cap open android"
-  },
-  "dependencies": {
-    "@capacitor/android": "^7.4.3",
-    "@capacitor/core": "^7.4.3"
-  },
-  "devDependencies": {
-    "@capacitor/cli": "^7.4.3",
-    "electron": "^36.5.0",
-    "electron-builder": "^26.0.12"
+    "dist:win": "electron-builder --win nsis --x64 --publish never",
+    "dist:android": "npx cap sync android"
   },
   "build": {
-    "appId": "iq.aljuman.sidelab",
-    "productName": "Al-Juman Side Lab",
+    "appId": "com.aljuman.sidelab",
+    "productName": "AL-Juman Side Lab",
     "directories": {
       "output": "release"
     },
     "files": [
+      "main.js",
       "www/**/*",
-      "electron/**/*",
       "package.json"
     ],
     "win": {
       "target": [
-        "nsis"
-      ],
-      "artifactName": "Al-Juman-Side-Lab-Setup-${version}.${ext}"
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
     },
     "nsis": {
       "oneClick": false,
