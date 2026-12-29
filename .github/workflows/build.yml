@@ -1,9 +1,11 @@
+
 name: Build Al-Juman Android APK and Windows EXE
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -12,6 +14,7 @@ jobs:
   android-apk:
     name: Build Android APK
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -20,7 +23,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -34,10 +36,10 @@ jobs:
       - name: Create Android project
         run: npx cap add android
 
-      - name: Sync web app into Android
+      - name: Sync Android
         run: npx cap sync android
 
-      - name: Build debug APK
+      - name: Build APK
         run: |
           cd android
           chmod +x gradlew
@@ -53,6 +55,7 @@ jobs:
   windows-exe:
     name: Build Windows installer
     runs-on: windows-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -65,7 +68,7 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build Windows installer
+      - name: Build Windows EXE
         run: npm run dist:win
 
       - name: Upload Windows installer
