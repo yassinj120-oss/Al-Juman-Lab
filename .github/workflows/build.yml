@@ -1,17 +1,18 @@
 
-name: Build Al-Juman Android APK and Windows EXE
+name: Build AL-Juman Android APK and Windows EXE
 
 on:
-  workflow_dispatch:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  android-apk:
+
+  build-android:
     name: Build Android APK
     runs-on: ubuntu-latest
 
@@ -19,12 +20,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Set up Java
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -33,8 +34,12 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Create Android project
-        run: npx cap add android
+      - name: Verify web assets
+        run: |
+          test -f www/index.html || {
+            echo "ERROR: www/index.html not found"
+            exit 1
+          }
 
       - name: Sync Android
         run: npx cap sync android
@@ -48,19 +53,18 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Al-Juman-Side-Lab-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
+          name: AL-Juman-Android-APK
+          path: android/app/build/outputs/apk/debug/*.apk
 
-  windows-exe:
-    name: Build Windows installer
+  build-windows:
+    name: Build Windows EXE
     runs-on: windows-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -68,12 +72,19 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build Windows EXE
+      - name: Verify web assets
+        shell: pwsh
+        run: |
+          if (!(Test-Path "www/index.html")) {
+            throw "www/index.html not found"
+          }
+
+      - name: Build Windows installer
         run: npm run dist:win
 
-      - name: Upload Windows installer
+      - name: Upload Windows EXE
         uses: actions/upload-artifact@v4
         with:
-          name: Al-Juman-Side-Lab-Windows
+          name: AL-Juman-Windows-EXE
           path: release/*.exe
           if-no-files-found: error
