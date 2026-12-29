@@ -2,38 +2,34 @@
 {
   "name": "al-juman-side-lab",
   "version": "1.0.0",
-  "description": "AL-Juman Virtual Medical Laboratory",
+  "description": "AI Juman Medical Laboratory Simulator",
   "author": "Yassin Abdulkarim Dawah",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist:win": "electron-builder --win nsis --x64 --publish never",
+    "dist:win": "electron-builder --win nsis --x64",
     "dist:android": "npx cap sync android"
   },
   "build": {
     "appId": "com.aljuman.sidelab",
-    "productName": "AL-Juman Side Lab",
+    "productName": "Al-Juman Side Lab",
     "directories": {
       "output": "release"
     },
-    "files": [
-      "main.js",
-      "www/**/*",
-      "package.json"
-    ],
     "win": {
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ]
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
+      "createDesktopShortcut": true
     }
   }
 }
